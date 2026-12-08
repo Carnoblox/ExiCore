@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="bancada-escura">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="description" content="Dump hexadecimal com offsets ASCII, leitura em texto bruto e editor de código com conversão de formato.">
+  <title>ExiCore — Terminal Hex &amp; Editor</title>
+  <script src="https://cdn.jsdelivr.net/npm/exifreader@4.20.0/dist/exif-reader.min.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/estados.css">
+</head>
+<body data-pagina="terminal">
+  <header class="topo-bancada">
+    <div class="marca-area">
+      <span class="selo-protocolo">EXICORE // HEX</span>
+      <h1>Terminal de Inspeção &amp; Edição</h1>
+    </div>
+    <div class="acoes-arquivo-topo">
+      <label for="seletorArquivoGlobal" class="btn btn-primario">
+        <span>Carregar arquivo</span>
+      </label>
+      <input type="file" id="seletorArquivoGlobal" hidden>
+      <button type="button" id="btnLimparSessao" class="btn btn-fantasma" hidden>Encerrar amostra</button>
+    </div>
+  </header>
+
+  <nav class="navegacao-telas" aria-label="Telas de análise">
+    <a href="index.html" class="aba-tela">01. Visão Geral</a>
+    <a href="metadados.html" class="aba-tela">02. Metadados EXIF</a>
+    <a href="ia-c2pa.html" class="aba-tela">03. IA &amp; Sanitização</a>
+    <a href="terminal.html" class="aba-tela ativa">04. Terminal Hex/Código</a>
+    <a href="configuracoes.html" class="aba-tela">05. Configurações</a>
+  </nav>
+
+  <main class="conteudo-principal">
+    <div id="bannerArquivoAtivo" class="faixa-amostra" hidden>
+      <div class="amostra-identidade">
+        <strong id="topoNomeArquivo">—</strong>
+        <span id="topoResumoArquivo" class="texto-suave">—</span>
+      </div>
+      <span id="topoBadgeIntegridade" class="badge">Aguardando</span>
+    </div>
+
+    <section id="estadoVazioPrincipal" class="estado-vazio">
+      <div class="icone-tecnico" aria-hidden="true">[ 0xFF ]</div>
+      <h2>Terminal aguardando fluxo de bytes</h2>
+      <p>Carregue um arquivo binário para visualizar o dump hexadecimal com offsets ASCII, ou abra arquivos de texto/código para edição direta e conversão.</p>
+      <label for="seletorArquivoGlobal" class="btn btn-primario">Abrir arquivo no terminal</label>
+    </section>
+
+    <section id="painelTerminal" class="pilha-blocos" hidden>
+      <div class="bloco-secao">
+        <div class="cabecalho-bloco cabecalho-com-filtro">
+          <div>
+            <h2>Inspeção de Bytes &amp; Cabeçalho</h2>
+            <span id="infoIntervaloBytes" class="texto-suave">—</span>
+          </div>
+          <div class="controles-inline">
+            <select id="seletorModoTerminal" class="campo-select" aria-label="Modo de visualização">
+              <option value="hex">Hex Dump + ASCII</option>
+              <option value="raw">Texto Bruto (UTF-8)</option>
+            </select>
+            <select id="seletorLimiteBytes" class="campo-select" aria-label="Limite de bytes exibidos">
+              <option value="4096">4 KB (Rápido)</option>
+              <option value="16384">16 KB</option>
+              <option value="65536">64 KB</option>
+              <option value="262144">256 KB</option>
+              <option value="-1">Arquivo Completo</option>
+            </select>
+          </div>
+        </div>
+        <textarea id="visorTerminalHex" class="area-terminal" readonly spellcheck="false"></textarea>
+      </div>
+
+      <div id="blocoEditorTexto" class="bloco-secao" hidden>
+        <div class="cabecalho-bloco cabecalho-com-filtro">
+          <div>
+            <h2>Editor de Código &amp; Conversão de Saída</h2>
+            <p class="texto-suave">Ativo automaticamente para arquivos textuais ou scripts.</p>
+          </div>
+          <div class="controles-inline">
+            <select id="seletorFormatoExportacao" class="campo-select" aria-label="Formato de exportação">
+              <option value="original">Extensão Original</option>
+              <option value="txt">Texto (.txt)</option>
+              <option value="html">HTML (.html)</option>
+              <option value="css">CSS (.css)</option>
+              <option value="js">JavaScript (.js)</option>
+              <option value="json">JSON (.json)</option>
+              <option value="py">Python (.py)</option>
+              <option value="lua">Lua / Luau (.lua)</option>
+              <option value="bin">Binário (.bin)</option>
+            </select>
+            <button type="button" id="btnBaixarCodigoEditado" class="btn btn-primario">Baixar arquivo editado</button>
+          </div>
+        </div>
+        <textarea id="editorCodigoFonte" class="area-terminal area-editavel" spellcheck="false"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastFeedback" class="toast-aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/forense.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

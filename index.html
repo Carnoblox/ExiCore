@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="bancada-escura">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="description" content="ExiCore · bancada de inspeção forense de arquivos no navegador: magic bytes, SHA-256, EXIF, GPS, chunks PNG, C2PA e limpeza binária.">
+  <title>ExiCore — Visão Geral &amp; Assinatura</title>
+  <script src="https://cdn.jsdelivr.net/npm/exifreader@4.20.0/dist/exif-reader.min.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/estados.css">
+</head>
+<body data-pagina="visao-geral">
+  <header class="topo-bancada">
+    <div class="marca-area">
+      <span class="selo-protocolo">EXICORE // BIN</span>
+      <h1>Bancada de Inspeção Forense</h1>
+    </div>
+    <div class="acoes-arquivo-topo">
+      <label for="seletorArquivoGlobal" class="btn btn-primario">
+        <span>Carregar arquivo</span>
+      </label>
+      <input type="file" id="seletorArquivoGlobal" hidden>
+      <button type="button" id="btnLimparSessao" class="btn btn-fantasma" hidden>Encerrar amostra</button>
+    </div>
+  </header>
+
+  <nav class="navegacao-telas" aria-label="Telas de análise">
+    <a href="index.html" class="aba-tela ativa">01. Visão Geral</a>
+    <a href="metadados.html" class="aba-tela">02. Metadados EXIF</a>
+    <a href="ia-c2pa.html" class="aba-tela">03. IA &amp; Sanitização</a>
+    <a href="terminal.html" class="aba-tela">04. Terminal Hex/Código</a>
+    <a href="configuracoes.html" class="aba-tela">05. Configurações</a>
+  </nav>
+
+  <main class="conteudo-principal">
+    <div id="bannerArquivoAtivo" class="faixa-amostra" hidden>
+      <div class="amostra-identidade">
+        <strong id="topoNomeArquivo">—</strong>
+        <span id="topoResumoArquivo" class="texto-suave">—</span>
+      </div>
+      <span id="topoBadgeIntegridade" class="badge">Aguardando</span>
+    </div>
+
+    <section id="estadoVazioPrincipal" class="estado-vazio">
+      <div class="icone-tecnico" aria-hidden="true">[ 0x00 ]</div>
+      <h2>Nenhuma amostra carregada na bancada</h2>
+      <p>Selecione qualquer imagem, vídeo, documento ou código-fonte. O arquivo permanece carregado enquanto você alterna entre as telas de análise.</p>
+      <label for="seletorArquivoGlobal" class="btn btn-primario">Escolher arquivo no dispositivo</label>
+    </section>
+
+    <section id="painelVisaoGeral" class="grade-assimetrica" hidden>
+      <div class="coluna-principal">
+        <div class="bloco-secao">
+          <div class="cabecalho-bloco">
+            <h2>Assinatura &amp; Integridade Estrutural</h2>
+            <span id="statusAssinatura" class="badge">—</span>
+          </div>
+          <dl class="lista-tecnica">
+            <div class="linha-dado">
+              <dt>Nome original</dt>
+              <dd id="dadoNome">—</dd>
+            </div>
+            <div class="linha-dado">
+              <dt>Tamanho exato</dt>
+              <dd id="dadoTamanho">—</dd>
+            </div>
+            <div class="linha-dado">
+              <dt>Última modificação (SO)</dt>
+              <dd id="dadoModificacao">—</dd>
+            </div>
+            <div class="linha-dado">
+              <dt>Extensão declarada</dt>
+              <dd id="dadoExtensao">—</dd>
+            </div>
+            <div class="linha-dado">
+              <dt>Formato real (Magic Bytes)</dt>
+              <dd id="dadoFormatoReal" class="destaque-mono">—</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="bloco-secao">
+          <div class="cabecalho-bloco">
+            <h2>Impressão Digital SHA-256</h2>
+            <button type="button" id="btnCopiarHash" class="btn btn-secundario btn-compacto">Copiar hash</button>
+          </div>
+          <div id="caixaHashSha256" class="bloco-mono-selecionavel">Calculando...</div>
+        </div>
+      </div>
+
+      <aside class="coluna-lateral">
+        <div class="bloco-secao">
+          <div class="cabecalho-bloco">
+            <h2>Origem de Captura &amp; GPS</h2>
+          </div>
+          <dl class="lista-tecnica">
+            <div class="linha-dado">
+              <dt>Fabricante</dt>
+              <dd id="dadoFabricante">Não identificado</dd>
+            </div>
+            <div class="linha-dado">
+              <dt>Modelo</dt>
+              <dd id="dadoModelo">Não identificado</dd>
+            </div>
+            <div class="linha-dado">
+              <dt>Software / Firmware</dt>
+              <dd id="dadoSoftware">Não identificado</dd>
+            </div>
+            <div class="linha-dado">
+              <dt>Data original</dt>
+              <dd id="dadoDataOriginal">Não encontrada</dd>
+            </div>
+            <div class="linha-dado">
+              <dt>Dimensões</dt>
+              <dd id="dadoResolucao">Não informada</dd>
+            </div>
+            <div class="linha-dado">
+              <dt>Coordenadas GPS</dt>
+              <dd id="dadoGps">Sem registro geográfico</dd>
+            </div>
+          </dl>
+          <div class="rodape-bloco">
+            <a id="linkMapaGps" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primario" hidden>
+              Abrir coordenadas no mapa
+            </a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="toastFeedback" class="toast-aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/forense.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="bancada-escura">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="description" content="Paletas de cores, limite de bytes do terminal, histórico local de assinaturas e preferências da bancada forense.">
+  <title>ExiCore — Configurações &amp; Temas</title>
+  <script src="https://cdn.jsdelivr.net/npm/exifreader@4.20.0/dist/exif-reader.min.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/estados.css">
+</head>
+<body data-pagina="configuracoes">
+  <header class="topo-bancada">
+    <div class="marca-area">
+      <span class="selo-protocolo">EXICORE // CFG</span>
+      <h1>Preferências da Bancada</h1>
+    </div>
+    <div class="acoes-arquivo-topo">
+      <label for="seletorArquivoGlobal" class="btn btn-primario">
+        <span>Carregar arquivo</span>
+      </label>
+      <input type="file" id="seletorArquivoGlobal" hidden>
+      <button type="button" id="btnLimparSessao" class="btn btn-fantasma" hidden>Encerrar amostra</button>
+    </div>
+  </header>
+
+  <nav class="navegacao-telas" aria-label="Telas de análise">
+    <a href="index.html" class="aba-tela">01. Visão Geral</a>
+    <a href="metadados.html" class="aba-tela">02. Metadados EXIF</a>
+    <a href="ia-c2pa.html" class="aba-tela">03. IA &amp; Sanitização</a>
+    <a href="terminal.html" class="aba-tela">04. Terminal Hex/Código</a>
+    <a href="configuracoes.html" class="aba-tela ativa">05. Configurações</a>
+  </nav>
+
+  <main class="conteudo-principal">
+    <div id="bannerArquivoAtivo" class="faixa-amostra" hidden>
+      <div class="amostra-identidade">
+        <strong id="topoNomeArquivo">—</strong>
+        <span id="topoResumoArquivo" class="texto-suave">—</span>
+      </div>
+      <span id="topoBadgeIntegridade" class="badge">Aguardando</span>
+    </div>
+
+    <section id="estadoVazioPrincipal" class="estado-vazio" hidden></section>
+
+    <div class="grade-assimetrica">
+      <div class="coluna-principal">
+        <div class="bloco-secao">
+          <div class="cabecalho-bloco">
+            <h2>Paleta de Cores da Interface</h2>
+          </div>
+          <p class="texto-suave">Escolha o esquema visual aplicado em todas as telas da ferramenta. A escolha fica salva no navegador.</p>
+          <div id="gradePaletas" class="grade-seletor-paletas" role="radiogroup" aria-label="Paleta de cores">
+            <button type="button" class="opcao-paleta" data-tema-opcao="bancada-escura">
+              <span class="amostra-cores">
+                <i style="background:#0f1115"></i>
+                <i style="background:#181c23"></i>
+                <i style="background:#10b981"></i>
+              </span>
+              <span class="info-paleta">
+                <strong>Bancada Escura (Padrão)</strong>
+                <small>Grafite profundo com destaque esmeralda técnico</small>
+              </span>
+            </button>
+            <button type="button" class="opcao-paleta" data-tema-opcao="papel-arquivo">
+              <span class="amostra-cores">
+                <i style="background:#f4f1ea"></i>
+                <i style="background:#ffffff"></i>
+                <i style="background:#b45309"></i>
+              </span>
+              <span class="info-paleta">
+                <strong>Papel de Arquivo (Claro)</strong>
+                <small>Tom quente de documento pericial com âmbar queimado</small>
+              </span>
+            </button>
+            <button type="button" class="opcao-paleta" data-tema-opcao="fosforo-ambar">
+              <span class="amostra-cores">
+                <i style="background:#0a0908"></i>
+                <i style="background:#141210"></i>
+                <i style="background:#f59e0b"></i>
+              </span>
+              <span class="info-paleta">
+                <strong>Terminal Fósforo Âmbar</strong>
+                <small>Alto contraste monocromático estilo osciloscópio</small>
+              </span>
+            </button>
+            <button type="button" class="opcao-paleta" data-tema-opcao="cobalto-tatico">
+              <span class="amostra-cores">
+                <i style="background:#0b1320"></i>
+                <i style="background:#131f33"></i>
+                <i style="background:#38bdf8"></i>
+              </span>
+              <span class="info-paleta">
+                <strong>Cobalto Tático</strong>
+                <small>Azul naval escuro com ciano de alta legibilidade</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bloco-secao">
+          <div class="cabecalho-bloco">
+            <h2>Parâmetros do Terminal &amp; Histórico</h2>
+          </div>
+          <div class="campo-config-linha">
+            <div>
+              <label for="cfgLimiteBytesPadrao"><strong>Limite padrão de leitura no Terminal Hex</strong></label>
+              <p class="texto-suave">Define quantos bytes são carregados inicialmente para evitar travamentos em celulares.</p>
+            </div>
+            <select id="cfgLimiteBytesPadrao" class="campo-select">
+              <option value="4096">4 KB (Recomendado)</option>
+              <option value="16384">16 KB</option>
+              <option value="65536">64 KB</option>
+              <option value="262144">256 KB</option>
+            </select>
+          </div>
+          <div class="campo-config-linha">
+            <div>
+              <label for="cfgRegistrarHistorico"><strong>Salvar registro de amostras inspecionadas</strong></label>
+              <p class="texto-suave">Guarda apenas nome, formato real, data e hash SHA-256 localmente (sem armazenar o arquivo).</p>
+            </div>
+            <input type="checkbox" id="cfgRegistrarHistorico" class="interruptor-check">
+          </div>
+        </div>
+      </div>
+
+      <aside class="coluna-lateral">
+        <div class="bloco-secao">
+          <div class="cabecalho-bloco">
+            <h2>Histórico de Assinaturas</h2>
+            <button type="button" id="btnLimparHistorico" class="btn btn-fantasma btn-compacto">Limpar</button>
+          </div>
+          <div id="listaHistoricoAssinaturas" class="lista-historico"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toastFeedback" class="toast-aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/forense.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="bancada-escura">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="description" content="Tabela completa de EXIF, XMP, chunks PNG e segmentos JPEG, com filtro por tag e exportação em JSON.">
+  <title>ExiCore — Metadados EXIF &amp; Mídia</title>
+  <script src="https://cdn.jsdelivr.net/npm/exifreader@4.20.0/dist/exif-reader.min.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/estados.css">
+</head>
+<body data-pagina="metadados">
+  <header class="topo-bancada">
+    <div class="marca-area">
+      <span class="selo-protocolo">EXICORE // TAGS</span>
+      <h1>Extração de Metadados &amp; Chunks</h1>
+    </div>
+    <div class="acoes-arquivo-topo">
+      <label for="seletorArquivoGlobal" class="btn btn-primario">
+        <span>Carregar arquivo</span>
+      </label>
+      <input type="file" id="seletorArquivoGlobal" hidden>
+      <button type="button" id="btnLimparSessao" class="btn btn-fantasma" hidden>Encerrar amostra</button>
+    </div>
+  </header>
+
+  <nav class="navegacao-telas" aria-label="Telas de análise">
+    <a href="index.html" class="aba-tela">01. Visão Geral</a>
+    <a href="metadados.html" class="aba-tela ativa">02. Metadados EXIF</a>
+    <a href="ia-c2pa.html" class="aba-tela">03. IA &amp; Sanitização</a>
+    <a href="terminal.html" class="aba-tela">04. Terminal Hex/Código</a>
+    <a href="configuracoes.html" class="aba-tela">05. Configurações</a>
+  </nav>
+
+  <main class="conteudo-principal">
+    <div id="bannerArquivoAtivo" class="faixa-amostra" hidden>
+      <div class="amostra-identidade">
+        <strong id="topoNomeArquivo">—</strong>
+        <span id="topoResumoArquivo" class="texto-suave">—</span>
+      </div>
+      <span id="topoBadgeIntegridade" class="badge">Aguardando</span>
+    </div>
+
+    <section id="estadoVazioPrincipal" class="estado-vazio">
+      <div class="icone-tecnico" aria-hidden="true">[ TAGS ]</div>
+      <h2>Nenhum arquivo selecionado para leitura de tags</h2>
+      <p>Carregue uma foto, áudio, vídeo ou documento para listar cabeçalhos EXIF, XMP, IPTC e chunks PNG.</p>
+      <label for="seletorArquivoGlobal" class="btn btn-primario">Selecionar amostra</label>
+    </section>
+
+    <section id="painelMetadados" class="bloco-secao" hidden>
+      <div class="cabecalho-bloco cabecalho-com-filtro">
+        <div>
+          <h2>Registro Completo de Propriedades</h2>
+          <p id="contadorTags" class="texto-suave">0 registros extraídos</p>
+        </div>
+        <div class="controles-inline">
+          <input type="search" id="filtroMetadados" class="campo-texto" placeholder="Filtrar tag ou valor...">
+          <button type="button" id="btnExportarJsonTags" class="btn btn-secundario">Exportar JSON</button>
+        </div>
+      </div>
+
+      <div class="envoltorio-tabela">
+        <table class="tabela-forense">
+          <thead>
+            <tr>
+              <th>Origem</th>
+              <th>Propriedade (Tag)</th>
+              <th>Valor Extraído</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabelaMetadados"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastFeedback" class="toast-aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/forense.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
