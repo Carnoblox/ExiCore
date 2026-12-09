@@ -1,12 +1,3 @@
-/* ==========================================================================
-   ExiCore · css/style.css
-   Cabeçalho, navegação, bancada forense, tabelas, terminais e controles.
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Cabeçalho e navegação
-   -------------------------------------------------------------------------- */
-
 .topo-bancada {
   display: flex;
   justify-content: space-between;
@@ -22,7 +13,6 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-width: 0;
 }
 
 .selo-protocolo {
@@ -42,7 +32,6 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  flex-wrap: wrap;
 }
 
 .navegacao-telas {
@@ -53,7 +42,6 @@
   background-color: var(--cor-superficie);
   border-bottom: 1px solid var(--cor-borda);
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
 
 .navegacao-telas::-webkit-scrollbar {
@@ -78,10 +66,6 @@
   color: var(--cor-destaque);
   border-bottom-color: var(--cor-destaque);
 }
-
-/* --------------------------------------------------------------------------
-   2. Estrutura de conteúdo
-   -------------------------------------------------------------------------- */
 
 .conteudo-principal {
   max-width: 1120px;
@@ -128,7 +112,6 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  min-width: 0;
 }
 
 .bloco-secao {
@@ -136,7 +119,6 @@
   border: 1px solid var(--cor-borda);
   border-radius: 8px;
   padding: 18px;
-  min-width: 0;
 }
 
 .cabecalho-bloco {
@@ -157,10 +139,6 @@
 .cabecalho-com-filtro {
   flex-wrap: wrap;
 }
-
-/* --------------------------------------------------------------------------
-   3. Lista técnica (chave / valor)
-   -------------------------------------------------------------------------- */
 
 .lista-tecnica {
   display: flex;
@@ -191,7 +169,6 @@
   text-align: right;
   word-break: break-word;
   font-weight: 500;
-  min-width: 0;
 }
 
 .rodape-bloco {
@@ -210,10 +187,6 @@
   user-select: all;
 }
 
-/* --------------------------------------------------------------------------
-   4. Botões
-   -------------------------------------------------------------------------- */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -224,18 +197,12 @@
   border: 1px solid transparent;
   font-size: 0.85rem;
   font-weight: 600;
-  line-height: 1.2;
   cursor: pointer;
-  transition: transform 0.08s ease, opacity 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.08s ease, opacity 0.15s ease;
 }
 
 .btn:active {
   transform: scale(0.98);
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .btn-compacto {
@@ -248,18 +215,10 @@
   color: var(--cor-destaque-texto);
 }
 
-.btn-primario:hover {
-  filter: brightness(1.06);
-}
-
 .btn-secundario {
   background-color: var(--cor-superficie-elevada);
   color: var(--cor-texto);
   border-color: var(--cor-borda);
-}
-
-.btn-secundario:hover {
-  border-color: var(--cor-destaque);
 }
 
 .btn-perigo {
@@ -273,20 +232,12 @@
   border-color: var(--cor-borda);
 }
 
-.btn-fantasma:hover {
-  color: var(--cor-texto);
-}
-
 .pilha-acoes {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-top: 14px;
 }
-
-/* --------------------------------------------------------------------------
-   5. Controles de formulário
-   -------------------------------------------------------------------------- */
 
 .controles-inline {
   display: flex;
@@ -303,27 +254,10 @@
   border-radius: 6px;
   padding: 8px 12px;
   font-size: 0.85rem;
-  min-height: 38px;
-  max-width: 100%;
 }
-
-.campo-texto:focus,
-.campo-select:focus {
-  outline: none;
-  border-color: var(--cor-destaque);
-}
-
-.campo-texto::placeholder {
-  color: var(--cor-texto-suave);
-}
-
-/* --------------------------------------------------------------------------
-   6. Tabela forense
-   -------------------------------------------------------------------------- */
 
 .envoltorio-tabela {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .tabela-forense {
@@ -344,20 +278,11 @@
   color: var(--cor-texto-suave);
   font-weight: 600;
   background-color: var(--cor-superficie-elevada);
-  white-space: nowrap;
 }
 
 .tabela-forense td:last-child {
   word-break: break-word;
 }
-
-.tabela-forense tbody tr:hover td {
-  background-color: var(--cor-superficie-elevada);
-}
-
-/* --------------------------------------------------------------------------
-   7. Terminais e editores
-   -------------------------------------------------------------------------- */
 
 .area-terminal {
   width: 100%;
@@ -372,23 +297,12 @@
   resize: vertical;
   white-space: pre;
   overflow-x: auto;
-  tab-size: 2;
-}
-
-.area-terminal:focus {
-  outline: none;
-  border-color: var(--cor-destaque);
 }
 
 .area-editavel {
   min-height: 360px;
   border-color: var(--cor-destaque);
-  white-space: pre;
 }
-
-/* --------------------------------------------------------------------------
-   8. Paletas
-   -------------------------------------------------------------------------- */
 
 .grade-seletor-paletas {
   display: grid;
@@ -408,11 +322,6 @@
   border: 1px solid var(--cor-borda);
   border-radius: 8px;
   cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.opcao-paleta:hover {
-  border-color: var(--cor-destaque);
 }
 
 .opcao-paleta.selecionada {
@@ -438,7 +347,6 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 0;
 }
 
 .info-paleta strong {
@@ -449,10 +357,6 @@
   color: var(--cor-texto-suave);
   font-size: 0.78rem;
 }
-
-/* --------------------------------------------------------------------------
-   9. Configurações e histórico
-   -------------------------------------------------------------------------- */
 
 .campo-config-linha {
   display: flex;
@@ -468,16 +372,11 @@
   padding-bottom: 0;
 }
 
-.campo-config-linha label {
-  cursor: pointer;
-}
-
 .interruptor-check {
   width: 20px;
   height: 20px;
   accent-color: var(--cor-destaque);
   cursor: pointer;
-  flex-shrink: 0;
 }
 
 .lista-historico {
@@ -499,12 +398,6 @@
   word-break: break-all;
 }
 
-.item-historico span {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.78rem;
-}
-
 .item-historico code {
   display: block;
   margin-top: 4px;
@@ -512,10 +405,6 @@
   font-size: 0.74rem;
   word-break: break-all;
 }
-
-/* --------------------------------------------------------------------------
-   10. Responsivo
-   -------------------------------------------------------------------------- */
 
 @media (max-width: 820px) {
   .grade-assimetrica,
@@ -530,153 +419,5 @@
 
   .linha-dado dd {
     text-align: left;
-  }
-}
-
-@media (max-width: 720px) {
-  .topo-bancada {
-    padding: 12px 14px;
-    gap: 10px;
-  }
-
-  .topo-bancada h1 {
-    font-size: 1.05rem;
-  }
-
-  .acoes-arquivo-topo {
-    width: 100%;
-  }
-
-  .acoes-arquivo-topo .btn {
-    flex: 1;
-    min-height: 44px;
-  }
-
-  /* Navegação fica fixa no topo: trocar de tela é a ação mais frequente */
-  .navegacao-telas {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    padding: 0 10px;
-    background-color: var(--cor-superficie);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-  }
-
-  .aba-tela {
-    padding: 14px 12px;
-    font-size: 0.82rem;
-    min-height: 48px;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .conteudo-principal {
-    padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
-  }
-
-  .bloco-secao {
-    padding: 14px;
-    border-radius: 10px;
-  }
-
-  .grade-assimetrica,
-  .coluna-principal,
-  .coluna-lateral,
-  .pilha-blocos {
-    gap: 14px;
-  }
-
-  .faixa-amostra {
-    padding: 10px 12px;
-    margin-bottom: 14px;
-  }
-
-  .amostra-identidade strong {
-    font-size: 0.9rem;
-  }
-
-  /* 16px nos campos evita o zoom automático do iOS */
-  .campo-texto,
-  .campo-select {
-    font-size: 16px;
-    min-height: 44px;
-  }
-
-  .btn {
-    min-height: 44px;
-  }
-
-  .btn-compacto {
-    min-height: 38px;
-  }
-
-  .pilha-acoes .btn {
-    min-height: 48px;
-    font-size: 0.9rem;
-  }
-
-  .cabecalho-bloco {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .cabecalho-bloco .controles-inline {
-    width: 100%;
-  }
-
-  .controles-inline .campo-texto,
-  .controles-inline .campo-select {
-    flex: 1 1 140px;
-  }
-
-  .tabela-forense {
-    min-width: 480px;
-    font-size: 0.82rem;
-  }
-
-  .tabela-forense th,
-  .tabela-forense td {
-    padding: 9px 10px;
-  }
-
-  .area-terminal {
-    font-size: 0.72rem;
-    min-height: 260px;
-    line-height: 1.4;
-  }
-
-  .area-editavel {
-    min-height: 300px;
-    font-size: 0.8rem;
-  }
-
-  .campo-config-linha {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .campo-config-linha .campo-select {
-    width: 100%;
-  }
-
-  .bloco-mono-selecionavel {
-    font-size: 0.76rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .aba-tela {
-    padding: 13px 10px;
-    font-size: 0.78rem;
-  }
-
-  .info-paleta small {
-    display: none;
-  }
-
-  .amostra-cores i {
-    width: 12px;
   }
 }

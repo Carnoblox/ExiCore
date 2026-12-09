@@ -1,15 +1,6 @@
-/* ==========================================================================
-   ExiCore · css/estados.css
-   Estado vazio, badges de integridade e toast de feedback.
-   ========================================================================== */
-
 [hidden] {
   display: none !important;
 }
-
-/* --------------------------------------------------------------------------
-   1. Estado vazio
-   -------------------------------------------------------------------------- */
 
 .estado-vazio {
   display: flex;
@@ -43,10 +34,6 @@
   font-size: 0.92rem;
 }
 
-/* --------------------------------------------------------------------------
-   2. Badges
-   -------------------------------------------------------------------------- */
-
 .badge {
   display: inline-flex;
   align-items: center;
@@ -57,7 +44,6 @@
   background-color: var(--cor-superficie-elevada);
   border: 1px solid var(--cor-borda);
   color: var(--cor-texto-suave);
-  white-space: nowrap;
 }
 
 .badge-ok {
@@ -80,10 +66,6 @@
   border-color: var(--cor-ia);
 }
 
-/* --------------------------------------------------------------------------
-   3. Toast
-   -------------------------------------------------------------------------- */
-
 .toast-aviso {
   position: fixed;
   bottom: 20px;
@@ -103,31 +85,9 @@
   transform: translateY(8px);
   transition: opacity 0.16s ease, transform 0.16s ease;
   z-index: 50;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
 }
 
 .toast-aviso.visivel {
   opacity: 1;
   transform: translateY(0);
-}
-
-@media (max-width: 720px) {
-  .estado-vazio {
-    padding: 24px 16px;
-    border-radius: 10px;
-  }
-
-  .estado-vazio .btn {
-    width: 100%;
-    min-height: 46px;
-  }
-
-  .toast-aviso {
-    bottom: calc(14px + env(safe-area-inset-bottom));
-    left: 12px;
-    right: 12px;
-    max-width: none;
-    font-size: 0.82rem;
-    padding: 11px 13px;
-  }
 }
